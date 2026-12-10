@@ -279,7 +279,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 /* ===== 중간 광고 ===== */
 .mid-ad {
-  margin: 20px 0; text-align: center;
+  margin: 32px 0; text-align: center;
 }
 
 /* ===== 지역 히어로 ===== */
@@ -428,7 +428,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 /* ===== 카드 사이 인라인 광고 ===== */
 .inline-ad {
-  margin: 12px 0; text-align: center;
+  margin: 28px 0; text-align: center;
 }
 
 /* ===== 구/동 서브 네비게이션 ===== */
@@ -502,9 +502,6 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   display: flex; flex-wrap: wrap; gap: 8px 16px;
   padding: 12px 20px; background: var(--bg);
   font-size: .84rem; color: var(--text-muted); flex-shrink: 0;
-}
-.map-modal-ad {
-  padding: 8px 20px; flex-shrink: 0;
 }
 #mapModalMap {
   width: 100%; height: 380px; flex-shrink: 0;
@@ -617,3 +614,10 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   text-decoration: none; transition: all .2s;
 }
 .crosslink-link:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+
+/* ===== 광고 라벨·여백 (우발 클릭 방지) ===== */
+.tab-bottom-ad { flex-direction: column; gap: 6px; margin: 24px 0; }
+.tab-bottom-ad::before { content: '광고'; font-size: 11px; line-height: 1; color: #9CA3AF; letter-spacing: .08em; }
+.tab-bottom-ad:has(> ins[data-ad-status="unfilled"]),
+.mid-ad:has(> ins[data-ad-status="unfilled"]),
+.inline-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
